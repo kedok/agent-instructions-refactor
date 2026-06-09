@@ -1,74 +1,109 @@
 # agent-instructions-refactor
 
-Agent skill for refactoring `AGENTS.md` or `CLAUDE.md` into progressive-disclosure docs.
+Refactor bloated `AGENTS.md` and `CLAUDE.md` files into a small root file plus focused, linked docs.
 
-## Recommended install
+Agent instruction files tend to grow into long, contradictory walls of text. This skill helps split them using progressive disclosure: keep only universal context in the root, move task-specific guidance into `docs/agents/`, and flag anything redundant or vague.
 
-This repo is compatible with the same installer pattern used by `mattpocock/skills`:
+## Quickstart
 
-```sh
-npx skills@latest add <your-github-owner>/<your-repo>
-```
-
-Example after this repo is public:
+Install with the same `skills` installer used by repos like `mattpocock/skills`:
 
 ```sh
 npx skills@latest add kedok/agent-instructions-refactor
 ```
 
-The `skills` installer lets users choose the target agent. It knows the right install paths, for example:
+Pick the skill and the coding agent you want to install it on.
 
-- Claude Code global: `~/.claude/skills/`
-- OpenCode global: `~/.config/opencode/skills/`
-- Codex global: `~/.codex/skills/`
-- Cursor global: `~/.cursor/skills/`
-- Project-local: `.agents/skills/`
+Then ask your agent:
 
-## Fallback direct install
-
-If you publish this package to npm, users can also run:
-
-```sh
-npx agent-instructions-refactor add
+```txt
+Use agent-instructions-refactor on this repo.
 ```
 
-By default this installs for Claude Code at `~/.claude/skills/agent-instructions-refactor`.
+## What it does
 
-Other targets:
+The skill walks the agent through this workflow:
 
-```sh
-npx agent-instructions-refactor add --agent opencode
-npx agent-instructions-refactor add --agent codex
-npx agent-instructions-refactor add --agent cursor
-npx agent-instructions-refactor add --agent project
-npx agent-instructions-refactor add --target ~/.agents/skills/agent-instructions-refactor
+1. **Find contradictions** — identifies conflicting instructions and asks which version to keep.
+2. **Extract essentials** — keeps only repo-wide essentials in the root `AGENTS.md` or `CLAUDE.md`.
+3. **Group the rest** — moves topic-specific guidance into focused markdown files.
+4. **Create structure** — suggests/creates a `docs/agents/` layout with links from the root file.
+5. **Flag deletion candidates** — calls out redundant, vague, or obvious instructions.
+
+It also adds:
+
+```md
+## Plan Mode
+
+- Make the plan extremely concise. Sacrifice grammar for the sake of concision.
+- At the end of each plan, give me a list of unresolved questions to answer, if any.
 ```
 
-Replace an existing install:
+plus:
 
-```sh
-npx agent-instructions-refactor add --force
+```md
+<instruction name="todo_hygiene">
+If the active task changed or finished, update the todo list to match the current work state.
+</instruction>
+
+<internal_reminder>!IMPORTANT! Recall the workflow rules:
+Understand → choose the best parallelized path based on your capabilities and agents delegation rules → recall session reuse rules → execute → verify.
+If delegating, launch the specialist in the same turn you mention it !END!</internal_reminder>
 ```
 
-## Does it work for AGENTS.md and CLAUDE.md?
+## Before and after
 
-Yes. The installation path controls where the skill is available. The skill itself refactors either:
+Before:
+
+```txt
+AGENTS.md
+  500 lines of mixed TypeScript, testing, git, deployment, style, and vague rules
+```
+
+After:
+
+```txt
+AGENTS.md
+docs/agents/
+  typescript.md
+  testing.md
+  api-design.md
+  git-workflow.md
+  deployment.md
+```
+
+The root stays small and links to deeper instructions only when they matter.
+
+## Works with AGENTS.md and CLAUDE.md
+
+The skill can refactor either:
 
 - `AGENTS.md`
 - `CLAUDE.md`
 
-If both exist, it asks which one should be canonical.
+If both exist, it asks which one should be treated as canonical.
 
-## What the skill does
+## Agent support
 
-- Finds contradictions and asks which version to keep.
-- Keeps only universal essentials in the root `AGENTS.md`/`CLAUDE.md`.
-- Moves topic-specific instructions into linked markdown files.
-- Adds the requested `## Plan Mode`, `todo_hygiene`, and workflow reminder sections.
-- Flags redundant, vague, and obvious instructions for deletion.
+Using `skills@latest`, install it for your target agent. Common global paths include:
 
-## Publish fallback npm package
+- Claude Code: `~/.claude/skills/`
+- OpenCode: `~/.config/opencode/skills/`
+- Codex: `~/.codex/skills/`
+- Cursor: `~/.cursor/skills/`
 
-```sh
-npm publish --access public
+You can also install project-locally via the installer when supported.
+
+## Skill contents
+
+The skill lives at:
+
+```txt
+skills/agent-instructions-refactor/SKILL.md
+```
+
+Claude plugin metadata lives at:
+
+```txt
+.claude-plugin/plugin.json
 ```
