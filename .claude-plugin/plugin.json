@@ -1,0 +1,6 @@
+{
+  "name": "agent-instructions-refactor",
+  "skills": [
+    "./skills/agent-instructions-refactor"
+  ]
+}

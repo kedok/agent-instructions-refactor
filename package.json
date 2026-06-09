@@ -1,0 +1,22 @@
+{
+  "name": "agent-instructions-refactor",
+  "version": "0.1.0",
+  "description": "Install an agent skill for refactoring AGENTS.md/CLAUDE.md into progressive-disclosure docs.",
+  "type": "module",
+  "bin": {
+    "agent-instructions-refactor": "./bin/cli.js"
+  },
+  "files": [
+    ".claude-plugin/",
+    "bin/",
+    "skills/",
+    "README.md"
+  ],
+  "scripts": {
+    "check": "node bin/cli.js --help && node bin/cli.js add --dry-run"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
